@@ -11,6 +11,8 @@ services:
         value: production
       - key: CORS_ORIGINS
         value: "*"
+      - key: PYTHON_VERSION
+        value: 3.11.11
 
   - type: web
     name: swachhai-frontend
