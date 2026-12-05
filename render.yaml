@@ -24,9 +24,6 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
-    envVars:
+  envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: swachhai-backend
-          property: hostport
+        value: https://swachhai-backend.onrender.com/api/v1
