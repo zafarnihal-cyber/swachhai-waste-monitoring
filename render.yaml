@@ -6,13 +6,14 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python -m app.ml.train_models
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-   envVars:
+    envVars:
       - key: APP_ENV
         value: production
       - key: CORS_ORIGINS
         value: "*"
       - key: PYTHON_VERSION
         value: "3.11.11"
+
   - type: web
     name: swachhai-frontend
     runtime: static
@@ -23,6 +24,6 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
-  envVars:
+    envVars:
       - key: VITE_API_URL
         value: https://swachhai-backend.onrender.com/api/v1
