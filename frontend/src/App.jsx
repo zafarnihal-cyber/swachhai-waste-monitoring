@@ -38,7 +38,7 @@ const truckIcon = id => iconCache[id] ??= L.divIcon({ className: "truck-icon", i
 function LiveMap({ s, onBin, onTruck, showAI, showFixed }) {
   return (
     <MapContainer center={[12.9716, 77.5946]} zoom={11} className="h-full w-full rounded-xl z-0" scrollWheelZoom>
-      <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" attribution="&copy; OpenStreetMap &copy; CARTO" />
+      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap &copy; CARTO" />
       {showFixed && <Polyline positions={s.compare.fixed_pts} pathOptions={{ color: "#f97316", weight: 2, opacity: .6, dashArray: "6 6" }} />}
       {showAI && <Polyline positions={s.compare.ai_pts} pathOptions={{ color: "#22d3ee", weight: 3, opacity: .9 }} />}
       {s.bins.map(b => (

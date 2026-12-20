@@ -2,3 +2,5 @@
 body { font-family: Inter, system-ui, sans-serif; background: #f1f4f9; color: #0f1b33; }
 .truck-icon { transition: transform 1s linear; }
 .leaflet-zoom-anim .truck-icon { transition: none; }
+
+.leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%); }
